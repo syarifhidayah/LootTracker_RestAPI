@@ -1,11 +1,12 @@
 // src/controllers/loot.controller.js
-// Handler untuk resource loot di dalam sebuah game
+// Handler untuk resource loot yang tersimpan di dalam dokumen game
 
+import mongoose from 'mongoose';
 import { findGame } from './game.controller.js';
 
 // Helper: ambil game dari :gameName, kirim 404 jika tidak ada
-function getGameOr404(req, res) {
-    const game = findGame(req.params.gameName);
+async function getGameOr404(req, res) {
+    const game = await findGame(req.params.gameName);
     if (!game) {
         res.status(404).json({ pesan: `Game '${req.params.gameName}' tidak ditemukan` });
         return null;
@@ -13,27 +14,26 @@ function getGameOr404(req, res) {
     return game;
 }
 
-// Helper: ambil id numerik dari :id, kirim 400 jika tidak valid
-function getIdOr400(req, res) {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id < 1) {
+// Helper: pastikan :id berupa ObjectId yang valid, kirim 400 jika tidak
+function isValidIdOr400(req, res) {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
         res.status(400).json({ pesan: `ID '${req.params.id}' tidak valid` });
-        return null;
+        return false;
     }
-    return id;
+    return true;
 }
 
 const notFound = (res, id) => res.status(404).json({ pesan: `Loot dengan id ${id} tidak ditemukan` });
 
 // GET /api/games/:gameName/loots?search=nama
-export function getLoots(req, res, next) {
+export async function getLoots(req, res, next) {
     try {
-        const game = getGameOr404(req, res);
+        const game = await getGameOr404(req, res);
         if (!game) return;
 
-        const { search } = req.query;
-        const loots = typeof search === 'string' && search.trim() !== ''
-            ? game.loots.filter(l => l.name.toLowerCase().includes(search.trim().toLowerCase()))
+        const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
+        const loots = search
+            ? game.loots.filter(l => l.name.toLowerCase().includes(search))
             : game.loots;
 
         res.status(200).json(loots);
@@ -43,15 +43,14 @@ export function getLoots(req, res, next) {
 }
 
 // GET /api/games/:gameName/loots/:id
-export function getLootById(req, res, next) {
+export async function getLootById(req, res, next) {
     try {
-        const game = getGameOr404(req, res);
+        if (!isValidIdOr400(req, res)) return;
+        const game = await getGameOr404(req, res);
         if (!game) return;
-        const id = getIdOr400(req, res);
-        if (id === null) return;
 
-        const loot = game.loots.find(l => l.id === id);
-        if (!loot) return notFound(res, id);
+        const loot = game.loots.id(req.params.id);
+        if (!loot) return notFound(res, req.params.id);
 
         res.status(200).json(loot);
     } catch (err) {
@@ -60,16 +59,16 @@ export function getLootById(req, res, next) {
 }
 
 // POST /api/games/:gameName/loots
-export function createLoot(req, res, next) {
+export async function createLoot(req, res, next) {
     try {
-        const game = getGameOr404(req, res);
+        const game = await getGameOr404(req, res);
         if (!game) return;
 
         const { name, rarity, quantity } = req.body;
-        const id = game.loots.length > 0 ? game.loots[game.loots.length - 1].id + 1 : 1;
-        const newLoot = { id, name: name.trim(), rarity: rarity.trim(), quantity };
-        game.loots.push(newLoot);
+        game.loots.push({ name, rarity, quantity });
+        await game.save();
 
+        const newLoot = game.loots[game.loots.length - 1];
         res.status(201).json({ pesan: 'Loot berhasil ditambahkan', data: newLoot });
     } catch (err) {
         next(err);
@@ -77,37 +76,39 @@ export function createLoot(req, res, next) {
 }
 
 // PUT /api/games/:gameName/loots/:id
-export function updateLoot(req, res, next) {
+export async function updateLoot(req, res, next) {
     try {
-        const game = getGameOr404(req, res);
+        if (!isValidIdOr400(req, res)) return;
+        const game = await getGameOr404(req, res);
         if (!game) return;
-        const id = getIdOr400(req, res);
-        if (id === null) return;
 
-        const index = game.loots.findIndex(l => l.id === id);
-        if (index === -1) return notFound(res, id);
+        const loot = game.loots.id(req.params.id);
+        if (!loot) return notFound(res, req.params.id);
 
         const { name, rarity, quantity } = req.body;
-        game.loots[index] = { id, name: name.trim(), rarity: rarity.trim(), quantity };
+        loot.set({ name, rarity, quantity });
+        await game.save();
 
-        res.status(200).json({ pesan: 'Loot berhasil diperbarui', data: game.loots[index] });
+        res.status(200).json({ pesan: 'Loot berhasil diperbarui', data: loot });
     } catch (err) {
         next(err);
     }
 }
 
 // DELETE /api/games/:gameName/loots/:id
-export function deleteLoot(req, res, next) {
+export async function deleteLoot(req, res, next) {
     try {
-        const game = getGameOr404(req, res);
+        if (!isValidIdOr400(req, res)) return;
+        const game = await getGameOr404(req, res);
         if (!game) return;
-        const id = getIdOr400(req, res);
-        if (id === null) return;
 
-        const index = game.loots.findIndex(l => l.id === id);
-        if (index === -1) return notFound(res, id);
+        const loot = game.loots.id(req.params.id);
+        if (!loot) return notFound(res, req.params.id);
 
-        const [deleted] = game.loots.splice(index, 1);
+        const deleted = loot.toJSON();
+        loot.deleteOne();
+        await game.save();
+
         res.status(200).json({ pesan: 'Loot berhasil dihapus', data: deleted });
     } catch (err) {
         next(err);
