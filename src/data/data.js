@@ -1,4 +1,4 @@
-// data.js
+// src/data/data.js
 // Data seed game & loot item (penyimpanan sementara sebelum migrasi ke MongoDB)
 
 export let games = [
