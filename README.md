@@ -121,6 +121,7 @@ Server akan berjalan di `http://localhost:3000`.
 |---|---|---|---|
 | `GET` | `/api/games` | Menampilkan seluruh game beserta daftar loot-nya | `200` |
 | `POST` | `/api/games` | Membuat direktori game baru | `201`, `400`, `409` |
+| `DELETE` | `/api/games/:gameName` | Menghapus game beserta seluruh item loot yang terdaftar di dalamnya | `200`, `404` |
 
 **Contoh Body `POST /api/games`:**
 ```json
@@ -181,6 +182,6 @@ Koleksi pengujian lengkap sudah disertakan di dalam repositori pada file:
 2. Buka **Postman** → klik **Import** → pilih file `postman/LootTracker_API.postman_collection.json`.
 3. Jalankan request secara berurutan pada folder:
    - **0. Cek Server**
-   - **1. Manajemen Game** (`GET` semua game & `POST` buat game `Hollow Knight`)
+   - **1. Manajemen Game** (`GET` semua game, `POST` buat game `Hollow Knight`, serta `DELETE /api/games/:gameName` untuk menghapus game beserta seluruh item loot-nya — jalankan `DELETE` game setelah selesai menguji folder CRUD Loot Item)
    - **2. CRUD Loot Item** (`POST` tambah loot otomatis menyimpan `_id` ke variabel koleksi `{{lootId}}`, lalu uji `GET`, `GET ?search=`, `GET /:id`, `PUT /:id`, dan `DELETE /:id`)
    - **3. Pengujian Error (Negative Cases)** (menguji respons `400`, `404`, dan `409`)

@@ -31,3 +31,26 @@ export async function createGame(req, res, next) {
         next(err);
     }
 }
+
+// DELETE /api/games/:gameName
+// Menghapus game beserta seluruh item loot yang terdaftar di dalamnya
+export async function deleteGame(req, res, next) {
+    try {
+        const deletedGame = await Game.findOneAndDelete({
+            gameName: req.params.gameName,
+        }).collation(caseInsensitive);
+
+        if (!deletedGame) {
+            return res.status(404).json({
+                pesan: `Game '${req.params.gameName}' tidak ditemukan`,
+            });
+        }
+
+        res.status(200).json({
+            pesan: `Game '${deletedGame.gameName}' beserta ${deletedGame.loots.length} item loot di dalamnya berhasil dihapus`,
+            data: deletedGame,
+        });
+    } catch (err) {
+        next(err);
+    }
+}

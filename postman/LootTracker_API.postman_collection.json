@@ -114,6 +114,31 @@
               "path": ["api", "games"]
             }
           }
+        },
+        {
+          "name": "DELETE Hapus Game beserta Seluruh Loot",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/games/{{gameName}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", "{{gameName}}"]
+            }
+          }
         }
       ]
     },
@@ -477,6 +502,31 @@
               "raw": "{{baseUrl}}/api/games/Elden%20Ring/loots/000000000000000000000000",
               "host": ["{{baseUrl}}"],
               "path": ["api", "games", "Elden%20Ring", "loots", "000000000000000000000000"]
+            }
+          }
+        },
+        {
+          "name": "[Error 404] DELETE Game Tidak Ditemukan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code 404 Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/games/GameTidakAda",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "games", "GameTidakAda"]
             }
           }
         }
