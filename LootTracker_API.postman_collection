@@ -1,0 +1,526 @@
+{
+  "info": {
+    "_postman_id": "93395867-59b3-4419-91da-d97f514d8454",
+    "name": "LootTracker_API_Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60247074",
+    "_collection_link": "https://go.postman.co/collection/60247074-93395867-59b3-4419-91da-d97f514d8454?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "cekStatusServer",
+      "item": [
+        {
+          "name": "cekStatus",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GameManagement",
+      "item": [
+        {
+          "name": "getAllGame",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getByName",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "createGame",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"gameName\": \"(nama game)\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteGame",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "itemManagement",
+      "item": [
+        {
+          "name": "getItems",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)/items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getItemsByName",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)/items?search=(nama item)",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)",
+                "items"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "(nama item)"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getItemById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)/items/(id item)",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)",
+                "items",
+                "(id item)"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "createItem",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"(nama item)\",\r\n    \"rarity\": \"(kelangkaan)\",\r\n    \"quantity\": (jumlah)\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)/items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateItem",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"(nama item)\",\r\n    \"rarity\": \"(kelangkaan)\",\r\n    \"quantity\": (jumlah)\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)/items/(id item)",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)",
+                "items",
+                "(id item)"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteItem",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/(nama game)/items/(id item)",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "(nama game)",
+                "items",
+                "(id item)"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "testError",
+      "item": [
+        {
+          "name": "buatGameKosong",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"gameName\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "buatGameDuplikat",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"gameName\": \"Elden Ring\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "tambahItemBodyTidakLengkap",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Gold Arrow\",\r\n    \"rarity\": \"\",\r\n    \"quantity\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games/elden ring/items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "elden ring",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "tambahItemDuplikat",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Golden Rune\",\r\n    \"rarity\": \"Rare\",\r\n    \"quantity\": 4\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games/elden ring/items",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "elden ring",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cariGameYangTidakAda",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/zelda",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "zelda"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cariItemDenganIdTidakValid",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/elden ring/items/0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "elden ring",
+                "items",
+                "0"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cariItemYangTidakAda",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/games/elden ring/items?search=bow",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "elden ring",
+                "items"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "bow"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateItemBodyTidakLengkap",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"crystal arrow\",\r\n    \"rarity\": \"\",\r\n    \"quantity\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/games/elden ring/items/6b08fea9fe78c7c520b29974",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "games",
+                "elden ring",
+                "items",
+                "6b08fea9fe78c7c520b29974"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

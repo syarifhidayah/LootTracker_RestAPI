@@ -1,14 +1,11 @@
-// src/models/game.model.js
-// Schema & model Mongoose untuk koleksi "games" (loot disimpan embedded di dalam game)
-
 import mongoose from 'mongoose';
 
-// Sub-schema loot: setiap loot otomatis punya _id sendiri
-const lootSchema = new mongoose.Schema(
+// setiap item otomatis punya _id sendiri
+const itemSchema = new mongoose.Schema(
     {
         name: {
             type: String,
-            required: [true, 'Nama loot wajib diisi'],
+            required: [true, 'Nama item wajib diisi'],
             trim: true,
         },
         rarity: {
@@ -36,12 +33,12 @@ const gameSchema = new mongoose.Schema(
             required: [true, 'Nama game wajib diisi'],
             trim: true,
         },
-        loots: [lootSchema],
+        items: [itemSchema],
     },
     { timestamps: true, versionKey: false }
 );
 
-// Nama game unik tanpa membedakan huruf besar/kecil
+// nama game unik tanpa membedakan huruf besar/kecil
 export const caseInsensitive = { locale: 'en', strength: 2 };
 gameSchema.index({ gameName: 1 }, { unique: true, collation: caseInsensitive });
 

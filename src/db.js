@@ -1,6 +1,4 @@
-// src/config/database.js
-// Koneksi ke MongoDB menggunakan Mongoose
-
+import 'dotenv/config';
 import mongoose from 'mongoose';
 
 export async function connectDB() {

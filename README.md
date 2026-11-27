@@ -1,107 +1,78 @@
 # LootTracker REST API — Game Item Management System
-
 Final Project **Study Club Backend Basic — KSM Veterantech UPNVJ 2026**.
 
-## Identitas Pembuat
 
-- **Nama:** `<ISI NAMA LENGKAP DI SINI>`
+## Identitas Pembuat
+- **Nama:** Muhammad Syarif Hidayah
 - **NIM:** `<ISI NIM DI SINI>`
 
----
 
 ## Deskripsi Proyek
+**LootTracker REST API** adalah layanan backend berbasis **ExpressJS** dan **MongoDB (Mongoose)** untuk mencatat serta mengelola koleksi item pada berbagai judul game. Proyek ini menerapkan arsitektur modular (pemisahan per fitur *game*, *item*, *middlewares*, serta koneksi database), operasi **CRUD** lengkap menggunakan *Path Parameter* & *Query Parameter*, serta penanganan *error* terpusat dengan HTTP status code yang sesuai.
 
-**LootTracker REST API** adalah layanan backend berbasis **ExpressJS** dan **MongoDB (Mongoose)** untuk mencatat serta mengelola koleksi *loot item* pada berbagai judul *game*. Proyek ini menerapkan arsitektur modular (pemisahan *config*, *model*, *routes*, *controllers*, dan *middlewares*), operasi **CRUD** lengkap menggunakan *Path Parameter* & *Query Parameter*, serta penanganan *error* terpusat dengan HTTP status code yang sesuai.
 
-## Teknologi yang Digunakan
+## Tools/Stack yang Digunakan
+- Node.js
+- Express.js v5
+- MongoDB & Mongoose
+- dotenv
+- Nodemon, Postman
 
-- **Runtime:** Node.js (ES Modules)
-- **Framework Web:** Express.js v5
-- **Database & ODM:** MongoDB & Mongoose
-- **Environment Variable:** dotenv
-- **Dev Tooling:** Nodemon, Postman
-
----
 
 ## Struktur Folder
-
 ```text
 LootTracker_RestAPI/
-├── postman/
-│   └── LootTracker_API.postman_collection.json  # Koleksi pengujian Postman
 ├── src/
-│   ├── config/
-│   │   └── database.js          # Koneksi ke MongoDB via Mongoose
-│   ├── controllers/
+│   ├── game/
 │   │   ├── game.controller.js   # Handler async/await untuk resource Game
-│   │   └── loot.controller.js   # Handler async/await untuk resource Loot
-│   ├── data/
-│   │   ├── data.js              # Data awal (seed) Game & Loot
-│   │   └── seed.js              # Script pengisian data awal ke MongoDB
+│   │   ├── game.model.js        # Schema & Model Mongoose
+│   │   └── game.route.js        # Routing /api/games
+│   ├── item/
+│   │   ├── item.controller.js   # Handler async/await untuk resource Item
+│   │   └── item.route.js        # Routing /api/games/:gameName/items
 │   ├── middlewares/
-│   │   └── validation.js        # Middleware validasi request body
-│   ├── models/
-│   │   └── game.model.js        # Schema & Model Mongoose (Game + embedded Loot)
-│   ├── routes/
-│   │   ├── game.routes.js       # Routing /api/games
-│   │   └── loot.routes.js       # Routing /api/games/:gameName/loots
-│   └── app.js                   # Inisialisasi Express, middleware, routes & error handler
+│   │   └── validation.js        # Middleware untuk validasi request body
+│   ├── seeding_data/
+│   │   ├── data.js              # Data awal (seed) Game & Item
+│   │   └── seed.js              # Script pengisian data awal ke MongoDB
+│   ├── db.js                    # Koneksi ke MongoDB via Mongoose
+│   └── main.js                  # Entry point, konfigurasi Express, routes & error handler
 ├── .env.example                 # Contoh konfigurasi environment variable
 ├── .gitignore                   # Mengabaikan node_modules/ dan .env
-├── index.js                     # Entry point: koneksi DB lalu menjalankan server
+├── LootTracker_API.postman_collection  # Koleksi pengujian API menggunakan Postman
 ├── package.json
 └── README.md
 ```
 
----
-
 ## Cara Instalasi & Konfigurasi
+1. **Clone repositori** dan masuk ke direktori proyek
 
-1. **Clone repositori** dan masuk ke direktori proyek:
-   ```bash
-   git clone <URL_REPOSITORY_GITHUB>
-   cd LootTracker_RestAPI
-   ```
-
-2. **Pasang seluruh dependencies:**
-   ```bash
-   npm install
-   ```
+2. **Pasang seluruh dependencies**
 
 3. **Siapkan file `.env`:**
    Salin file `.env.example` menjadi `.env`, lalu sesuaikan nilainya:
-   ```env
    PORT=3000
    MONGODB_URI=mongodb://127.0.0.1:27017/loottracker
-   ```
-   > Jika menggunakan **MongoDB Atlas**, ganti `MONGODB_URI` dengan connection string cluster Atlas Anda:
-   > `mongodb+srv://<username>:<password>@<cluster>.mongodb.net/loottracker`
+
 
 ### Environment Variables
+| Variabel      | Deskripsi                           | Contoh Nilai                            |
+|---------------|-------------------------------------|-----------------------------------------|
+| `PORT`        | Port tempat server Express berjalan | `3000`                                  |
+| `MONGODB_URI` | Connection string database MongoDB  | `mongodb://127.0.0.1:27017/loottracker` |
 
-| Variabel | Deskripsi | Contoh Nilai |
-|---|---|---|
-| `PORT` | Port tempat server Express berjalan | `3000` |
-| `MONGODB_URI` | Connection string database MongoDB | `mongodb://127.0.0.1:27017/loottracker` |
-
----
 
 ## Menjalankan Server
-
 Pastikan layanan MongoDB lokal sudah aktif (atau koneksi internet tersedia jika memakai MongoDB Atlas).
 
-- **(Opsional) Mengisi database dengan data awal (*seed*):**
-  ```bash
+- **(Opsional) Mengisi database dengan data awal**
   npm run seed
-  ```
-- **Mode pengembangan (auto-restart dengan Nodemon):**
-  ```bash
+
+- **Auto-restart dengan Nodemon**
   npm run dev
-  ```
-- **Mode normal:**
-  ```bash
+
+- **Mode normal**
   npm start
-  ```
 
 Server akan berjalan di `http://localhost:3000`.
 
@@ -110,78 +81,38 @@ Server akan berjalan di `http://localhost:3000`.
 ## Daftar Endpoint API
 
 ### 1. Status Server
-
-| Method | Endpoint | Deskripsi | Status Code |
-|---|---|---|---|
-| `GET` | `/` | Mengecek apakah API berjalan | `200` |
+| Method | Endpoint | Deskripsi                    | Status Code |
+|--------|----------|------------------------------|-------------|
+| `GET`  | `/`      | Mengecek apakah API berjalan | `200`       |
 
 ### 2. Manajemen Game
+| Method   | Endpoint               | Deskripsi                                                            | Status Code         |
+|----------|------------------------|----------------------------------------------------------------------|---------------------|
+| `GET`    | `/api/games`           | Menampilkan daftar seluruh nama game                                 | `200`               |
+| `GET`    | `/api/games/:gameName` | Menampilkan satu game spesifik berdasarkan nama (*case-insensitive*) | `200`, `404`        |
+| `POST`   | `/api/games`           | Membuat direktori game baru                                          | `201`, `400`, `409` |
+| `DELETE` | `/api/games/:gameName` | Menghapus game beserta seluruh item yang terdaftar di dalamnya       | `200`, `404`        |
 
-| Method | Endpoint | Deskripsi | Status Code |
-|---|---|---|---|
-| `GET` | `/api/games` | Menampilkan seluruh game beserta daftar loot-nya | `200` |
-| `POST` | `/api/games` | Membuat direktori game baru | `201`, `400`, `409` |
-| `DELETE` | `/api/games/:gameName` | Menghapus game beserta seluruh item loot yang terdaftar di dalamnya | `200`, `404` |
+### 3. Management Item
+| Method   | Endpoint                                 | Deskripsi                                                    | Status Code                |
+|----------|------------------------------------------|--------------------------------------------------------------|----------------------------|
+| `GET`    | `/api/games/:gameName/items`             | Menampilkan semua item pada game tertentu                    | `200`, `404`               |
+| `GET`    | `/api/games/:gameName/items?search=nama` | Mencari item pada game berdasarkan nama (*case-insensitive*) | `200`, `404`               |
+| `GET`    | `/api/games/:gameName/items/:id`         | Menampilkan satu item spesifik berdasarkan `_id`             | `200`, `400`, `404`        |
+| `POST`   | `/api/games/:gameName/items`             | Menambahkan item baru ke dalam game                          | `201`, `400`, `404`, `409` |
+| `PUT`    | `/api/games/:gameName/items/:id`         | Memperbarui data item secara lengkap berdasarkan `_id`       | `200`, `400`, `404`, `409` |
+| `DELETE` | `/api/games/:gameName/items/:id`         | Menghapus item berdasarkan `_id`                             | `200`, `400`, `404`        |
 
-**Contoh Body `POST /api/games`:**
-```json
-{
-  "gameName": "Hollow Knight"
-}
-```
-
-### 3. CRUD Loot Item
-
-> Pencarian nama game (`:gameName`) bersifat *case-insensitive*. Gunakan URL encoding jika nama game mengandung spasi (misalnya `Hollow%20Knight` — Postman melakukannya otomatis).
-
-| Method | Endpoint | Deskripsi | Status Code |
-|---|---|---|---|
-| `GET` | `/api/games/:gameName/loots` | Menampilkan semua loot pada game tertentu | `200`, `404` |
-| `GET` | `/api/games/:gameName/loots?search=nama` | Mencari loot pada game berdasarkan nama (*case-insensitive*) | `200`, `404` |
-| `GET` | `/api/games/:gameName/loots/:id` | Menampilkan satu loot spesifik berdasarkan `_id` | `200`, `400`, `404` |
-| `POST` | `/api/games/:gameName/loots` | Menambahkan item loot baru ke dalam game | `201`, `400`, `404` |
-| `PUT` | `/api/games/:gameName/loots/:id` | Memperbarui data item loot secara lengkap berdasarkan `_id` | `200`, `400`, `404` |
-| `DELETE` | `/api/games/:gameName/loots/:id` | Menghapus item loot berdasarkan `_id` | `200`, `400`, `404` |
-
-**Contoh Body `POST /api/games/:gameName/loots`:**
-```json
-{
-  "name": "Pale Ore",
-  "rarity": "Rare",
-  "quantity": 3
-}
-```
-
-**Contoh Body `PUT /api/games/:gameName/loots/:id`:**
-```json
-{
-  "name": "Pale Ore",
-  "rarity": "Epic",
-  "quantity": 5
-}
-```
-
-### Keterangan HTTP Status Code
-
-- `200 OK` — Permintaan berhasil diproses (GET, PUT, DELETE).
-- `201 Created` — Data game atau loot baru berhasil dibuat (POST).
-- `400 Bad Request` — Body JSON tidak valid, field wajib kosong/salah tipe, atau format ObjectId `:id` tidak valid.
-- `404 Not Found` — Game, ID loot, atau endpoint tidak ditemukan.
-- `409 Conflict` — Nama game yang didaftarkan sudah ada.
-- `500 Internal Server Error` — Kesalahan tak terduga pada sisi server.
-
+### 4. Testing Error
+| Method | Endpoint                                | Deskripsi                                                          | Status Code |
+|--------|-----------------------------------------|--------------------------------------------------------------------|-------------|
+| `POST` | `/api/games/`                           | Menambahkan game dengan field gameName kosong                      | `400`       |
+| `POST` | `/api/games/`                           | Menambahkan game dengan field gameName yang sudah ada (elden ring) | `409`       |
+| `POST` | `/api/games/elden ring/items`           | Menambah item dengan salah satu field dikosongkan                  | `400`       |
+| `POST` | `/api/games/elden ring/items`           | Menambahkan item yang sama (Golden Rune)                           | `409`       |
+| `GET`  | `/api/games/zelda`                      | Mencari game yang belum ada (zelda)                                | `404`       |
+| `GET`  | `/api/games/elden ring/items/0`         | Mencari item dengan id tidak valid                                 | `400`       |
+| `GET`  | `/api/games/elden ring/items?search=bow`| Mencari item yang belum ada (bow)                                  | `404`       |
+| `PUT`  | `/api/games/elden ring/items/:id`       | Update item dengan mengkosongkan salah satu fieldnya               | `400`       |
 ---
 
-## Pengujian dengan Postman
-
-Koleksi pengujian lengkap sudah disertakan di dalam repositori pada file:
-`postman/LootTracker_API.postman_collection.json`
-
-**Langkah penggunaan:**
-1. Jalankan server (`npm run dev`) dan opsional jalankan `npm run seed`.
-2. Buka **Postman** → klik **Import** → pilih file `postman/LootTracker_API.postman_collection.json`.
-3. Jalankan request secara berurutan pada folder:
-   - **0. Cek Server**
-   - **1. Manajemen Game** (`GET` semua game, `POST` buat game `Hollow Knight`, serta `DELETE /api/games/:gameName` untuk menghapus game beserta seluruh item loot-nya — jalankan `DELETE` game setelah selesai menguji folder CRUD Loot Item)
-   - **2. CRUD Loot Item** (`POST` tambah loot otomatis menyimpan `_id` ke variabel koleksi `{{lootId}}`, lalu uji `GET`, `GET ?search=`, `GET /:id`, `PUT /:id`, dan `DELETE /:id`)
-   - **3. Pengujian Error (Negative Cases)** (menguji respons `400`, `404`, dan `409`)
