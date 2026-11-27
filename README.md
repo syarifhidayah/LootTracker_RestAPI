@@ -4,7 +4,7 @@ Final Project **Study Club Backend Basic — KSM Veterantech UPNVJ 2026**.
 
 ## Identitas Pembuat
 - **Nama:** Muhammad Syarif Hidayah
-- **NIM:** `<ISI NIM DI SINI>`
+- **NIM:** `2510512062`
 
 
 ## Deskripsi Proyek
@@ -40,6 +40,7 @@ LootTracker_RestAPI/
 ├── .env.example                 # Contoh konfigurasi environment variable
 ├── .gitignore                   # Mengabaikan node_modules/ dan .env
 ├── LootTracker_API.postman_collection  # Koleksi pengujian API menggunakan Postman
+├── package-lock.json
 ├── package.json
 └── README.md
 ```
